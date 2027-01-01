@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { QRCodeCanvas } from 'qrcode.react'
+import PasswordGenerator from './PasswordGenerator.jsx'
 import './App.css'
 
 const COLORS = {
@@ -12,12 +13,23 @@ const COLORS = {
 const SIZES = [128, 256, 512]
 
 function App() {
+  const [activeTool, setActiveTool] = useState('home')
   const [input, setInput] = useState('')
   const [generatedValue, setGeneratedValue] = useState('')
   const [color, setColor] = useState('Black')
   const [size, setSize] = useState(256)
   const [error, setError] = useState('')
   const canvasRef = useRef(null)
+
+  function openPasswordGenerator() {
+    setActiveTool('password')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function goHome() {
+    setActiveTool('home')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   function handleGenerate(event) {
     event.preventDefault()
@@ -40,6 +52,10 @@ function App() {
     link.download = 'qr-code.png'
     link.href = canvas.toDataURL('image/png')
     link.click()
+  }
+
+  if (activeTool === 'password') {
+    return <PasswordGenerator onBack={goHome} />
   }
 
   return (
@@ -169,6 +185,24 @@ function App() {
             </button>
           </div>
         </div>
+
+        <button
+          className="tool-card"
+          type="button"
+          onClick={openPasswordGenerator}
+        >
+          <span className="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3" />
+            </svg>
+          </span>
+          <span className="tool-card-copy">
+            <span className="tool-card-label">New tool</span>
+            <strong>Password Generator</strong>
+            <small>Create strong random passwords in seconds</small>
+          </span>
+          <span className="tool-arrow" aria-hidden="true">→</span>
+        </button>
       </section>
 
       <section className="seo-section" aria-labelledby="seo-title">
